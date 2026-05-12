@@ -1,1 +1,0 @@
-# sekani-resume
