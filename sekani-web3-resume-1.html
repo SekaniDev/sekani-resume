@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sekani · Web3 Résumé</title>
+<meta name="description" content="Dorcas Similoluwa Oluwaseyi — Quantitative Finance × Token Engineering. MScFE candidate, Author of the Token Engineering Logbook."/>
+<meta property="og:title" content="Sekani · Web3 Résumé"/>
+<meta property="og:description" content="Quant Finance × Token Engineering. MScFE at WorldQuant University. Author of the Token Engineering Logbook."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FF8A3A;
+    --mauve: #D998C3;
+    --teal: #64C8B4;
+    --bg: #0C0D0F;
+    --surface: #111214;
+    --surface2: #161719;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0EDE6;
+    --text-2: #AAA5A0;
+    --text-3: #666;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,138,58,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,138,58,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(12,13,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 2px;
+    padding: 3px 10px;
+  }
+
+  /* WRAPPER */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: start;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(255,138,58,0.15);
+    margin-bottom: 64px;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+    border: 1px solid rgba(100,200,180,0.3);
+    border-radius: 2px;
+    padding: 3px 12px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 80px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero-fullname {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-3);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-tagline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-tagline span:nth-child(1) { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--orange); font-weight: 600; }
+  .hero-tagline span:nth-child(2) { color: var(--text-3); }
+  .hero-tagline span:nth-child(3) { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mauve); }
+  .hero-bio {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+  .hero-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .hero-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+  .hero-link:hover { opacity: 1; color: var(--orange); border-color: var(--orange); }
+  .hero-link-icon { color: var(--orange); font-size: 10px; }
+
+  /* HERO RIGHT */
+  .hero-right { display: flex; flex-direction: column; gap: 20px; align-items: flex-end; min-width: 200px; }
+  .avatar-wrap { position: relative; width: 80px; height: 80px; }
+  .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,138,58,0.15), rgba(217,152,195,0.15));
+    border: 2px solid rgba(255,138,58,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--orange);
+  }
+  .avatar-ring {
+    position: absolute; inset: -7px; border-radius: 50%;
+    border: 1px dashed rgba(255,138,58,0.25);
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .target-box {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,138,58,0.15);
+    border-radius: 6px;
+    padding: 14px 18px;
+    min-width: 200px;
+  }
+  .target-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; color: var(--text-3); margin-bottom: 10px;
+  }
+  .target-item { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .target-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+  .target-text { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-2); }
+
+  /* SECTIONS */
+  section { margin-bottom: 64px; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; color: var(--orange);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, rgba(255,138,58,0.2), transparent);
+  }
+
+  /* SKILLS */
+  .skill-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; padding: 6px 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px; color: #C8C4BE;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    background: rgba(255,138,58,0.06);
+  }
+
+  /* FILTER TABS */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em;
+    padding: 5px 14px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px; color: var(--text-3);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: rgba(255,138,58,0.4); color: var(--text-2); }
+  .filter-btn.active {
+    background: rgba(255,138,58,0.1);
+    border-color: var(--orange); color: var(--orange);
+  }
+
+  /* EXP CARDS */
+  .exp-list { display: flex; flex-direction: column; gap: 16px; }
+  .exp-card {
+    border-radius: 6px; border: 1px solid;
+    padding: 22px 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+  }
+  .exp-card:hover { transform: translateX(3px); }
+  .exp-card.orange { background: rgba(255,138,58,0.06); border-color: rgba(255,138,58,0.25); }
+  .exp-card.orange::before { background: var(--orange); }
+  .exp-card.mauve { background: rgba(217,152,195,0.06); border-color: rgba(217,152,195,0.25); }
+  .exp-card.mauve::before { background: var(--mauve); }
+  .exp-card.teal { background: rgba(100,200,180,0.06); border-color: rgba(100,200,180,0.25); }
+  .exp-card.teal::before { background: var(--teal); }
+
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 16px; }
+  .exp-org { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .exp-role { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; }
+  .exp-period { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; flex-shrink: 0; }
+  .exp-card.orange .exp-period { color: var(--orange); }
+  .exp-card.mauve .exp-period { color: var(--mauve); }
+  .exp-card.teal .exp-period { color: var(--teal); }
+
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .exp-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-2); line-height: 1.65; }
+  .exp-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .exp-card.orange .exp-dot { background: var(--orange); }
+  .exp-card.mauve .exp-dot { background: var(--mauve); }
+  .exp-card.teal .exp-dot { background: var(--teal); }
+
+  /* PROJECTS */
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 20px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(255,138,58,0.3); transform: translateY(-2px); }
+  .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .project-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .status-badge {
+    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    letter-spacing: 0.12em; padding: 3px 8px;
+    border: 1px solid; border-radius: 2px; flex-shrink: 0;
+  }
+  .status-active { background: rgba(255,138,58,0.12); color: var(--orange); border-color: var(--orange); }
+  .status-progress { background: rgba(217,152,195,0.12); color: var(--mauve); border-color: var(--mauve); }
+  .project-stack {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    color: var(--orange); letter-spacing: 0.06em; margin-bottom: 12px;
+  }
+  .project-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; }
+
+  /* WRITING */
+  .writing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .writing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .writing-card:hover { border-color: rgba(217,152,195,0.35); }
+  .writing-num { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text-3); margin-bottom: 5px; }
+  .writing-title { font-size: 12px; font-weight: 500; color: var(--text-2); line-height: 1.5; }
+
+  /* COMMUNITY */
+  .community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .community-card {
+    background: rgba(217,152,195,0.05);
+    border: 1px solid rgba(217,152,195,0.15);
+    border-radius: 4px; padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .community-card:hover { border-color: rgba(217,152,195,0.4); }
+  .community-name { font-size: 13px; font-weight: 600; color: var(--mauve); margin-bottom: 4px; }
+  .community-role { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-3); letter-spacing: 0.08em; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    max-width: 1020px; margin: 0 auto;
+    padding: 24px 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-left { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-3); font-style: italic; }
+  .footer-right { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.15); letter-spacing: 0.08em; }
+
+  /* HIDDEN FILTER LOGIC */
+  .exp-card[data-hidden="true"] { display: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 14px 20px; }
+    .nav-links a:not(:last-child) { display: none; }
+    .wrapper { padding: 100px 16px 60px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Sekani<span>.</span></a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#community">Community</a>
+    <span class="nav-badge">OPEN TO ROLES</span>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Token Engineering Logbook · MScFE Candidate</div>
+      <h1 class="hero-name">Sekani</h1>
+      <p class="hero-fullname">Dorcas Similoluwa Oluwaseyi</p>
+      <div class="hero-tagline">
+        <span>Quantitative Finance × Token Engineering</span>
+      </div>
+      <p class="hero-bio">MScFE candidate at WorldQuant University. Building at the intersection of cryptoeconomics, mechanism design, and quantitative finance. Author of the Token Engineering Logbook — 30+ long-form notes on decentralised system design.</p>
+      <div class="hero-links">
+        <a class="hero-link" href="https://substack.com/@sekaniseyii" target="_blank" rel="noopener">
+          <span class="hero-link-icon">✦</span> Substack
+        </a>
+        <a class="hero-link" href="https://www.linkedin.com/in/dorcas-similoluwa-oluwaseyi-1bb649266" target="_blank" rel="noopener">
+          <span class="hero-link-icon">↗</span> LinkedIn
+        </a>
+        <a class="hero-link" href="https://x.com/SekaniSeyii" target="_blank" rel="noopener">
+          <span class="hero-link-icon">◈</span> X / Twitter
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="avatar-wrap">
+        <div class="avatar">S</div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="target-box">
+        <p class="target-label">IDEAL ENVIRONMENTS</p>
+        <div class="target-item"><div class="target-dot"></div><span class="target-text">Investment Banks · Quant Research</span></div>
+        <div class="target-item"><div class="target-dot"></div><span class="target-text">DeFi Risk & Research Firms</span></div>
+        <div class="target-item"><div class="target-dot"></div><span class="target-text">Token Engineering Orgs</span></div>
+        <div class="target-item"><div class="target-dot"></div><span class="target-text">Crypto Research & Analytics</span></div>
+        <div class="target-item"><div class="target-dot"></div><span class="target-text">Quantitative Funds</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">TECHNICAL SKILLS</div>
+    <div class="skill-grid">
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Monte Carlo Simulation</span>
+      <span class="skill-pill">Bellman-Ford</span>
+      <span class="skill-pill">Graph Theory</span>
+      <span class="skill-pill">Cholesky Decomposition</span>
+      <span class="skill-pill">Options Pricing</span>
+      <span class="skill-pill">Black-Scholes</span>
+      <span class="skill-pill">Mechanism Design</span>
+      <span class="skill-pill">Tokenomics</span>
+      <span class="skill-pill">Bonding Curves</span>
+      <span class="skill-pill">Value at Risk (VaR)</span>
+      <span class="skill-pill">Portfolio Theory</span>
+      <span class="skill-pill">Nelson-Siegel</span>
+      <span class="skill-pill">PCA</span>
+      <span class="skill-pill">Stochastic Processes</span>
+      <span class="skill-pill">Cointegration</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">EXPERIENCE &amp; EDUCATION</div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterExp('all', this)">ALL</button>
+      <button class="filter-btn" onclick="filterExp('finance', this)">FINANCE</button>
+      <button class="filter-btn" onclick="filterExp('web3', this)">WEB3</button>
+      <button class="filter-btn" onclick="filterExp('edu', this)">EDUCATION</button>
+    </div>
+    <div class="exp-list" id="exp-list">
+
+      <div class="exp-card orange" data-type="web3">
+        <div class="exp-top">
+          <div>
+            <div class="exp-org">Token Engineering Logbook</div>
+            <div class="exp-role">Author &amp; Publisher</div>
+          </div>
+          <div class="exp-period">2025 – Present</div>
+        </div>
+        <ul class="exp-points">
+          <li><div class="exp-dot"></div>30+ long-form notes on cryptoeconomics, mechanism design, bonding curves, oracle design, and cross-chain tokenomics</li>
+          <li><div class="exp-dot"></div>Topics include governance attack surfaces, liquidity illusion, staking signals, reputation primitives, and AI agents as economic actors</li>
+          <li><div class="exp-dot"></div>4K+ LinkedIn following; consistent editorial brand across Substack and social channels</li>
+        </ul>
+      </div>
+
+      <div class="exp-card teal" data-type="finance">
+        <div class="exp-top">
+          <div>
+            <div class="exp-org">JPMorgan Chase</div>
+            <div class="exp-role">QR Forage Simulation · Quantitative Research</div>
+          </div>
+          <div class="exp-period">2025</div>
+        </div>
+        <ul class="exp-points">
+          <li><div class="exp-dot"></div>Natural gas price modeling and storage contract valuation end-to-end</li>
+          <li><div class="exp-dot"></div>Credit risk modeling: expected loss, FICO score bucketing via dynamic programming</li>
+          <li><div class="exp-dot"></div>Full quantitative research workflow from data ingestion to model output</li>
+        </ul>
+      </div>
+
+      <div class="exp-card mauve" data-type="edu">
+        <div class="exp-top">
+          <div>
+            <div class="exp-org">WorldQuant University</div>
+            <div class="exp-role">MScFE Candidate · Financial Engineering</div>
+          </div>
+          <div class="exp-period">Dec 2025 – Dec 2027</div>
+        </div>
+        <ul class="exp-points">
+          <li><div class="exp-dot"></div>Financial Data: equity/crypto pair analysis (AMZN/MSFT), Cholesky decomposition, Monte Carlo VaR</li>
+          <li><div class="exp-dot"></div>Fixed Income: yield curve modeling, Nelson-Siegel, PCA</li>
+          <li><div class="exp-dot"></div>Collaborative Review: options strategies, leveraged portfolio construction</li>
+        </ul>
+      </div>
+
+      <div class="exp-card mauve" data-type="edu">
+        <div class="exp-top">
+          <div>
+            <div class="exp-org">Ekiti State University</div>
+            <div class="exp-role">B.Sc. Economics</div>
+          </div>
+          <div class="exp-period">Completed</div>
+        </div>
+        <ul class="exp-points">
+          <li><div class="exp-dot"></div>Foundational training in micro/macroeconomics and quantitative methods</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">ACTIVE PROJECTS</div>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">FOREX Arbitrage Detection</span>
+          <span class="status-badge status-active">ACTIVE</span>
+        </div>
+        <div class="project-stack">Python · Bellman-Ford · Graph Theory</div>
+        <p class="project-desc">Graph-theoretic detection of triangular arbitrage under HFT latency constraints. Log-transform exchange rates, negate, detect negative cycles as arbitrage signals.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">Pairs Trading Bot</span>
+          <span class="status-badge status-active">ACTIVE</span>
+        </div>
+        <div class="project-stack">Python · Statistical Arbitrage · AMZN/MSFT</div>
+        <p class="project-desc">Quantitative pairs trading strategy using cointegration testing, Cholesky decomposition for correlated asset simulation, and Monte Carlo VaR.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">Black-Scholes Pricer</span>
+          <span class="status-badge status-progress">IN PROGRESS</span>
+        </div>
+        <div class="project-stack">Python · Options Theory · Greeks</div>
+        <p class="project-desc">Full Black-Scholes implementation with Greeks computation, volatility surface analysis, and scenario visualisation for derivatives pricing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="section-label">TOKEN ENGINEERING LOGBOOK — SELECTED NOTES</div>
+    <div class="writing-grid">
+      <div class="writing-card"><div class="writing-num">NOTE 031</div><div class="writing-title">Reputation as a Primitive in Decentralised Systems</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 030</div><div class="writing-title">Attention Economics of Token Launches</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 029</div><div class="writing-title">Cross-Chain Tokenomics &amp; Bridging Incentives</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 028</div><div class="writing-title">Designing for Failure: Graceful Degradation in DeFi</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 027</div><div class="writing-title">Oracle Design &amp; Manipulation Resistance</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 026</div><div class="writing-title">Fee Switches &amp; Protocol Revenue Flows</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 025</div><div class="writing-title">Staking Signals &amp; Commitment Devices</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 024</div><div class="writing-title">Liquidity Illusion in DeFi Protocols</div></div>
+      <div class="writing-card"><div class="writing-num">NOTE 023</div><div class="writing-title">Governance Attack Surfaces</div></div>
+      <div class="writing-card" style="border-color: rgba(255,138,58,0.2); background: rgba(255,138,58,0.04);">
+        <div class="writing-num" style="color: var(--orange);">30+ NOTES</div>
+        <div class="writing-title" style="color: var(--orange);">Read full archive on Substack →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="section-label">COMMUNITY &amp; CREDENTIALS</div>
+    <div class="community-grid">
+      <div class="community-card">
+        <div class="community-name">Women in DeFi</div>
+        <div class="community-role">Member</div>
+      </div>
+      <div class="community-card">
+        <div class="community-name">SheFi</div>
+        <div class="community-role">Member</div>
+      </div>
+      <div class="community-card">
+        <div class="community-name">GDG Ado Ekiti</div>
+        <div class="community-role">Speaker — Financial Literacy &amp; Youth</div>
+      </div>
+      <div class="community-card">
+        <div class="community-name">Token Eng. Academy</div>
+        <div class="community-role">Certified</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span class="footer-left">Built on-chain. Thinking in systems.</span>
+  <span class="footer-right">Token Engineering Logbook · MScFE · WorldQuant University</span>
+</footer>
+
+<script>
+  function filterExp(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.exp-card').forEach(card => {
+      if (type === 'all') {
+        card.setAttribute('data-hidden', 'false');
+        card.style.display = '';
+      } else {
+        const match = card.getAttribute('data-type') === type;
+        card.style.display = match ? '' : 'none';
+      }
+    });
+  }
+
+  // Subtle entrance animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.exp-card, .project-card, .writing-card, .community-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
